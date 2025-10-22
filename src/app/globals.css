@@ -1,0 +1,140 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+  --saksa-ink: #0b0b0b; /* saksağan siyahı */
+  --saksa-snow: #ffffff; /* beyaz */
+  --saksa-blue-500: #0ea5e9; /* mavi vurgu */
+  --saksa-blue-400: #38bdf8;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+    --saksa-ink: #f5f5f5;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Saksağan arka plan vurgusu */
+.saksa-bg {
+  background-image:
+    radial-gradient(40rem 20rem at 120% -20%, color(display-p3 0 0.6 0.95 / 0.15), transparent),
+    radial-gradient(36rem 18rem at -20% 120%, color(display-p3 0 0.6 0.9 / 0.12), transparent);
+}
+
+@media (prefers-color-scheme: dark) {
+  .saksa-bg {
+    background-image:
+      radial-gradient(40rem 20rem at 120% -20%, color(display-p3 0 0.7 1 / 0.12), transparent),
+      radial-gradient(36rem 18rem at -20% 120%, color(display-p3 0 0.7 1 / 0.1), transparent);
+  }
+}
+
+/* Animations */
+@keyframes in-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-in-up {
+  animation: in-up 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Typing indicator */
+@keyframes typing {
+  0% {
+    transform: translateY(0);
+    opacity: 0.3;
+  }
+  50% {
+    transform: translateY(-2px);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 0.3;
+  }
+}
+
+.typing-dot {
+  animation: typing 1.2s ease-in-out infinite;
+}
+.typing-dot:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.typing-dot:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+/* Saksağan uçuşu */
+@keyframes magpie-flight {
+  0% {
+    transform: translate(10vw, 50vh) rotate(-10deg) scale(1.25);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(85vw, -20vh) rotate(8deg) scale(1.25);
+    opacity: 0;
+  }
+}
+
+.magpie-flight {
+  animation: magpie-flight 2.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes wing-flap {
+  0% { transform: rotate(-6deg) translateY(0); }
+  50% { transform: rotate(6deg) translateY(-2px); }
+  100% { transform: rotate(-6deg) translateY(0); }
+}
+
+.magpie-flap {
+  transform-origin: 40% 50%;
+  animation: wing-flap 220ms ease-in-out infinite;
+}
+
+/* Jump scare - ekrana doğru yaklaşma */
+@keyframes magpie-scare {
+  0% {
+    transform: translate(50vw, 40vh) scale(0.4) rotate(-4deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(20) rotate(-4deg);
+  }
+  100% {
+    transform: translate(50vw, 40vh) scale(6) rotate(2deg);
+    opacity: 0;
+  }
+}
+
+.magpie-scare {
+  animation: magpie-scare 900ms cubic-bezier(0.1, 0.7, 0.2, 1) forwards;
+  will-change: transform, opacity;
+}
